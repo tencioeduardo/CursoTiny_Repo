@@ -1,6 +1,6 @@
 # Tiny Tapeout project information
 project:
-  title:        "tt_um_reg_8b"      # Project title
+  title:        "tt_um_example"      # Project title
   author:       "eduardo"      # Your name
   discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "registro de 8 bits"      # One line description of what your project does
