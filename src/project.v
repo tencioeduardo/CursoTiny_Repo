@@ -34,10 +34,10 @@ module tt_um_example (
   
 
 
-seg7_hex3 7seg#(
+seg7_hex3 #(
     .CLK_HZ( 16_000_000),
     .REFRESH_PER_DIGIT_HZ(1000)
-)(
+) m7seg (
     .clk(clk),
     .rst(rst_n),
     .value({uio_in[3:0],ui_in}),
