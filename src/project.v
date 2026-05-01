@@ -17,8 +17,8 @@ module tt_um_example (
 );
 
   // All output pins must be assigned. If not used, assign to 0.
-  assign uio_out [7] = 0';
-  assign uio_out [3:0] = 0';
+  assign uio_out [7] = 0;
+  assign uio_out [3:0] = 0;
   assign uio_oe[7] = 1'b0;
 
   // List all unused inputs to prevent warnings
