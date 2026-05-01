@@ -17,19 +17,33 @@ module tt_um_example (
 );
 
   // All output pins must be assigned. If not used, assign to 0.
-  assign uio_out = 0;
-  assign uio_oe[7:1]  = 0;
+  assign uio_out [7] = 0';
+  assign uio_out [3:0] = 0';
+  assign uio_oe[7] = 1'b0;
 
   // List all unused inputs to prevent warnings
-  wire _unused = &{ena, uio_in[7:1], 1'b0};
+  wire _unused = &{ena, uio_in[7:4], 1'b0};
   
   assign uio_oe[0] = 1'b0;
+  assign uio_oe[1] = 1'b0;
+  assign uio_oe[2] = 1'b0;
+  assign uio_oe[3] = 1'b0;
+  assign uio_oe[4] = 1'b1;
+  assign uio_oe[5] = 1'b1;
+  assign uio_oe[6] = 1'b1;
+  
 
-  reg_pp_8b_en_ar U0(
-    .clk_i(clk),
-    .rst_n_i(rst_n),
-    .d_i(ui_in),
-    .en_i(uio_in[0]),
-    .q_o(uio_out));
+
+seg7_hex3 7seg#(
+    .CLK_HZ( 16_000_000),
+    .REFRESH_PER_DIGIT_HZ(1000)
+)(
+    .clk(clk),
+    .rst(rst_n),
+    .value({uio_in[3:0],ui_in}),
+    .an(uio_out[6:4]),
+    .seg(uo_out[6:0]),
+    .dp(uo_out[7])
+);
 
 endmodule
